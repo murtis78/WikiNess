@@ -49,6 +49,31 @@ def db_path(tmp_path):
     return path
 
 
+def test_sources_catalog_works_offline_without_database(tmp_path, monkeypatch):
+    def reject_network(*args, **kwargs):
+        pytest.fail("The bundled catalog must not open a socket")
+
+    monkeypatch.setattr(socket, "socket", reject_network)
+    db = tmp_path / "does-not-exist.db"
+    result = runner.invoke(app, ["--db", str(db), "--json", "sources"])
+
+    assert result.exit_code == 0
+    sources = json.loads(result.output)
+    assert len({source["name"] for source in sources}) == len(sources) == 25
+    assert {source["sync"] for source in sources} == {None, "nvd", "epss", "kev"}
+    assert not db.exists()
+
+
+def test_sources_filter_reports_manual_references():
+    result = runner.invoke(app, ["--json", "sources", "--category", "advisories"])
+
+    assert result.exit_code == 0
+    sources = json.loads(result.output)
+    assert sources
+    assert {source["category"] for source in sources} == {"advisories"}
+    assert all(source["sync"] is None for source in sources)
+
+
 def test_search_json_valid(db_path):
     r = runner.invoke(app, ["--db", str(db_path), "--json", "search", "apache"])
     assert r.exit_code == 0

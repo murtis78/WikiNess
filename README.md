@@ -16,6 +16,7 @@ Type a CVE ID or keyword, get a unified, prioritized CVE record with CVSS, EPSS,
 wikiness search apache
 wikiness show CVE-2024-12345
 wikiness prioritize --kev-only
+wikiness sources --category advisories
 ```
 
 No live queries to third-party services during search. No exploit storage. No exploit execution.
@@ -145,7 +146,12 @@ wikiness --json prioritize
 | EPSS       | FIRST    | CC BY 4.0      |
 | CISA KEV   | CISA     | Public domain  |
 
-See [docs/sources.md](docs/sources.md) for details.
+List the 25 curated references with `wikiness sources`, filter with
+`wikiness sources --category advisories`, or export with `wikiness --json sources`.
+The catalog is available offline before the first sync. Each entry shows
+the available sync command or marks the source for manual consultation.
+
+See [docs/sources.md](docs/sources.md) for connector details and a triage workflow.
 
 ---
 

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import json
-from dataclasses import dataclass
+from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Optional
 
@@ -13,6 +13,7 @@ from wikiness.config import DEFAULT_DB_PATH
 from wikiness.models import CVERecord
 from wikiness.scoring import PriorityScore, compute_priority
 from wikiness.search import fts_search, prioritized_list
+from wikiness.sources import SOURCES, SourceCategory
 from wikiness.storage import (
     count_cves,
     get_all_cve_ids,
@@ -179,6 +180,23 @@ def sync_all(
 # ---------------------------------------------------------------------------
 # query commands (offline after sync)
 # ---------------------------------------------------------------------------
+
+
+@app.command("sources")
+def list_sources(
+    category: Optional[SourceCategory] = typer.Option(None, help="Filter by source category."),
+) -> None:
+    """List the curated intelligence sources without network or database access."""
+    sources = [source for source in SOURCES if category is None or source.category == category]
+    if _state.json_output:
+        print(json.dumps([asdict(source) for source in sources], indent=2))
+        return
+
+    for source in sources:
+        access = f"wikiness sync {source.sync}" if source.sync else "Manual"
+        console.print(f"[bold]{source.name}[/bold] · {source.category.value} · {access}")
+        console.print(source.purpose)
+        console.print(f"{source.url}\n")
 
 
 @app.command()
