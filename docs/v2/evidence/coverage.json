@@ -1,0 +1,64 @@
+{
+  "coverage_version": "7.18.0",
+  "branches_enabled": true,
+  "references": {
+    "main": {
+      "revision": "bd4e62110218add4922f2e7f471e1053eef161ca",
+      "tests_passed": 115,
+      "package": {
+        "num_statements": 576,
+        "covered_lines": 467,
+        "num_branches": 156,
+        "covered_branches": 104
+      },
+      "core": {
+        "num_statements": 317,
+        "covered_lines": 273,
+        "num_branches": 94,
+        "covered_branches": 69
+      }
+    },
+    "pr1": {
+      "revision": "364c633c134449ad9d30f5f4e5804f169a8f2e6d",
+      "tests_passed": 117,
+      "package": {
+        "num_statements": 605,
+        "covered_lines": 491,
+        "num_branches": 160,
+        "covered_branches": 105
+      },
+      "core": {
+        "num_statements": 317,
+        "covered_lines": 273,
+        "num_branches": 94,
+        "covered_branches": 69
+      }
+    },
+    "post_integration": {
+      "revision": "6f91abe0106697357fdca4e73120ab44990020cc",
+      "tests_passed": 117,
+      "package": {
+        "num_statements": 605,
+        "covered_lines": 491,
+        "num_branches": 160,
+        "covered_branches": 105
+      },
+      "core": {
+        "num_statements": 317,
+        "covered_lines": 273,
+        "num_branches": 94,
+        "covered_branches": 69
+      }
+    }
+  },
+  "core_modules": [
+    "models.py",
+    "search.py",
+    "scoring.py",
+    "storage.py",
+    "ingest/epss.py",
+    "ingest/kev.py",
+    "ingest/nvd.py",
+    "ingest/poc.py"
+  ]
+}

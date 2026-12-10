@@ -1,0 +1,10 @@
+WikiNess
+
+The original WikiNess source code is licensed under the Apache License,
+Version 2.0. See LICENSE for the full text.
+
+Third-party dependencies, upstream data, references to third-party material, and
+upstream or unqualified test fixtures retain their applicable terms. The Apache
+license for the original code does not extend to such material.
+
+See docs/v2/license-compliance.md for the compliance review and packaging scope.

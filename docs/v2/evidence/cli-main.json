@@ -1,0 +1,161 @@
+{
+  "search": {
+    "exit_code": 0,
+    "stdout": [
+      {
+        "cve_id": "CVE-2099-0001",
+        "title": "Composant témoin 1",
+        "description": "Module synthétique pour la revue",
+        "published_date": null,
+        "last_modified_date": null,
+        "cvss_score": 8.5,
+        "cvss_severity": "HIGH",
+        "cvss_vector": null,
+        "epss_score": 0.3,
+        "epss_percentile": null,
+        "public_exploit_available": true,
+        "poc_count": 1,
+        "kev": true,
+        "kev_due_date": null,
+        "kev_known_ransomware_campaign_use": null,
+        "kev_required_action": null,
+        "references": [
+          "https://example.test/advisory/1"
+        ],
+        "sources": [
+          "NVD"
+        ]
+      }
+    ],
+    "stderr": ""
+  },
+  "show": {
+    "exit_code": 0,
+    "stdout": {
+      "cve_id": "CVE-2099-0001",
+      "title": "Composant témoin 1",
+      "description": "Module synthétique pour la revue",
+      "published_date": null,
+      "last_modified_date": null,
+      "cvss_score": 8.5,
+      "cvss_severity": "HIGH",
+      "cvss_vector": null,
+      "epss_score": 0.3,
+      "epss_percentile": null,
+      "public_exploit_available": true,
+      "poc_count": 1,
+      "kev": true,
+      "kev_due_date": null,
+      "kev_known_ransomware_campaign_use": null,
+      "kev_required_action": null,
+      "references": [
+        "https://example.test/advisory/1"
+      ],
+      "sources": [
+        "NVD"
+      ],
+      "priority": {
+        "final_score": 14.1,
+        "base_cvss": 8.5,
+        "kev_boost": 3.0,
+        "epss_boost": 0.6,
+        "severity_boost": 0.0,
+        "reason": "CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)"
+      }
+    },
+    "stderr": ""
+  },
+  "markdown": {
+    "exit_code": 0,
+    "stdout": "# CVE-2099-0001\n\nComposant témoin 1\n\n## Scores\n\n| Field | Value |\n|-------|-------|\n| CVSS Score | 8.5 (HIGH) |\n| EPSS Score | 0.3000 |\n| Priority Score | **14.1** |\n\n## Threat Intelligence\n\n| Signal | Status |\n|--------|--------|\n| CISA KEV | YES — known exploited |\n| Public Exploit (PoC) | YES (1 PoC) |\n\n## Priority Reason\n\nCVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)\n\n## References\n\n- https://example.test/advisory/1\n",
+    "stderr": ""
+  },
+  "stats": {
+    "exit_code": 0,
+    "stdout": {
+      "total_cves": 3,
+      "kev_count": 2,
+      "critical_count": 0,
+      "high_count": 3,
+      "with_epss_score": 3,
+      "sync_state": {
+        "nvd": {
+          "source": "nvd",
+          "last_sync": "2099-02-01T00:00:00Z",
+          "records_synced": 3
+        },
+        "epss": null,
+        "kev": null
+      }
+    },
+    "stderr": ""
+  },
+  "priority": {
+    "exit_code": 0,
+    "stdout": [
+      {
+        "cve_id": "CVE-2099-0001",
+        "title": "Composant témoin 1",
+        "description": "Module synthétique pour la revue",
+        "published_date": null,
+        "last_modified_date": null,
+        "cvss_score": 8.5,
+        "cvss_severity": "HIGH",
+        "cvss_vector": null,
+        "epss_score": 0.3,
+        "epss_percentile": null,
+        "public_exploit_available": true,
+        "poc_count": 1,
+        "kev": true,
+        "kev_due_date": null,
+        "kev_known_ransomware_campaign_use": null,
+        "kev_required_action": null,
+        "references": [
+          "https://example.test/advisory/1"
+        ],
+        "sources": [
+          "NVD"
+        ],
+        "priority": {
+          "final_score": 14.1,
+          "reason": "CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)"
+        }
+      },
+      {
+        "cve_id": "CVE-2099-0003",
+        "title": "Composant témoin 3",
+        "description": "Module synthétique pour la revue",
+        "published_date": null,
+        "last_modified_date": null,
+        "cvss_score": 8.5,
+        "cvss_severity": "HIGH",
+        "cvss_vector": null,
+        "epss_score": 0.3,
+        "epss_percentile": null,
+        "public_exploit_available": false,
+        "poc_count": 0,
+        "kev": true,
+        "kev_due_date": null,
+        "kev_known_ransomware_campaign_use": null,
+        "kev_required_action": null,
+        "references": [],
+        "sources": [],
+        "priority": {
+          "final_score": 12.1,
+          "reason": "CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6"
+        }
+      }
+    ],
+    "stderr": ""
+  },
+  "missing": {
+    "exit_code": 1,
+    "stdout": "CVE CVE-2099-9999 not found in local database.\n",
+    "stderr": ""
+  },
+  "malformed_fts": {
+    "exit_code": 0,
+    "stdout": [],
+    "stderr": ""
+  }
+}

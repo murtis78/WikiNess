@@ -1,0 +1,376 @@
+{
+  "search": {
+    "exit_code": 0,
+    "stdout": [
+      {
+        "cve_id": "CVE-2099-0001",
+        "title": "Composant témoin 1",
+        "description": "Module synthétique pour la revue",
+        "published_date": null,
+        "last_modified_date": null,
+        "cvss_score": 8.5,
+        "cvss_severity": "HIGH",
+        "cvss_vector": null,
+        "epss_score": 0.3,
+        "epss_percentile": null,
+        "public_exploit_available": true,
+        "poc_count": 1,
+        "kev": true,
+        "kev_due_date": null,
+        "kev_known_ransomware_campaign_use": null,
+        "kev_required_action": null,
+        "references": [
+          "https://example.test/advisory/1"
+        ],
+        "sources": [
+          "NVD"
+        ]
+      }
+    ],
+    "stderr": ""
+  },
+  "show": {
+    "exit_code": 0,
+    "stdout": {
+      "cve_id": "CVE-2099-0001",
+      "title": "Composant témoin 1",
+      "description": "Module synthétique pour la revue",
+      "published_date": null,
+      "last_modified_date": null,
+      "cvss_score": 8.5,
+      "cvss_severity": "HIGH",
+      "cvss_vector": null,
+      "epss_score": 0.3,
+      "epss_percentile": null,
+      "public_exploit_available": true,
+      "poc_count": 1,
+      "kev": true,
+      "kev_due_date": null,
+      "kev_known_ransomware_campaign_use": null,
+      "kev_required_action": null,
+      "references": [
+        "https://example.test/advisory/1"
+      ],
+      "sources": [
+        "NVD"
+      ],
+      "priority": {
+        "final_score": 14.1,
+        "base_cvss": 8.5,
+        "kev_boost": 3.0,
+        "epss_boost": 0.6,
+        "severity_boost": 0.0,
+        "reason": "CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)"
+      }
+    },
+    "stderr": ""
+  },
+  "markdown": {
+    "exit_code": 0,
+    "stdout": "# CVE-2099-0001\n\nComposant témoin 1\n\n## Scores\n\n| Field | Value |\n|-------|-------|\n| CVSS Score | 8.5 (HIGH) |\n| EPSS Score | 0.3000 |\n| Priority Score | **14.1** |\n\n## Threat Intelligence\n\n| Signal | Status |\n|--------|--------|\n| CISA KEV | YES — known exploited |\n| Public Exploit (PoC) | YES (1 PoC) |\n\n## Priority Reason\n\nCVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)\n\n## References\n\n- https://example.test/advisory/1\n",
+    "stderr": ""
+  },
+  "stats": {
+    "exit_code": 0,
+    "stdout": {
+      "total_cves": 3,
+      "kev_count": 2,
+      "critical_count": 0,
+      "high_count": 3,
+      "with_epss_score": 3,
+      "sync_state": {
+        "nvd": {
+          "source": "nvd",
+          "last_sync": "2099-02-01T00:00:00Z",
+          "records_synced": 3
+        },
+        "epss": null,
+        "kev": null
+      }
+    },
+    "stderr": ""
+  },
+  "priority": {
+    "exit_code": 0,
+    "stdout": [
+      {
+        "cve_id": "CVE-2099-0001",
+        "title": "Composant témoin 1",
+        "description": "Module synthétique pour la revue",
+        "published_date": null,
+        "last_modified_date": null,
+        "cvss_score": 8.5,
+        "cvss_severity": "HIGH",
+        "cvss_vector": null,
+        "epss_score": 0.3,
+        "epss_percentile": null,
+        "public_exploit_available": true,
+        "poc_count": 1,
+        "kev": true,
+        "kev_due_date": null,
+        "kev_known_ransomware_campaign_use": null,
+        "kev_required_action": null,
+        "references": [
+          "https://example.test/advisory/1"
+        ],
+        "sources": [
+          "NVD"
+        ],
+        "priority": {
+          "final_score": 14.1,
+          "reason": "CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)"
+        }
+      },
+      {
+        "cve_id": "CVE-2099-0003",
+        "title": "Composant témoin 3",
+        "description": "Module synthétique pour la revue",
+        "published_date": null,
+        "last_modified_date": null,
+        "cvss_score": 8.5,
+        "cvss_severity": "HIGH",
+        "cvss_vector": null,
+        "epss_score": 0.3,
+        "epss_percentile": null,
+        "public_exploit_available": false,
+        "poc_count": 0,
+        "kev": true,
+        "kev_due_date": null,
+        "kev_known_ransomware_campaign_use": null,
+        "kev_required_action": null,
+        "references": [],
+        "sources": [],
+        "priority": {
+          "final_score": 12.1,
+          "reason": "CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6"
+        }
+      }
+    ],
+    "stderr": ""
+  },
+  "missing": {
+    "exit_code": 1,
+    "stdout": "CVE CVE-2099-9999 not found in local database.\n",
+    "stderr": ""
+  },
+  "malformed_fts": {
+    "exit_code": 0,
+    "stdout": [],
+    "stderr": ""
+  },
+  "sources": {
+    "exit_code": 0,
+    "stdout": [
+      {
+        "name": "CVE Program",
+        "category": "vulnerabilities",
+        "url": "https://www.cve.org/",
+        "purpose": "Canonical CVE records",
+        "sync": null
+      },
+      {
+        "name": "NIST NVD",
+        "category": "vulnerabilities",
+        "url": "https://nvd.nist.gov/",
+        "purpose": "CVE enrichment, CVSS and CPE",
+        "sync": "nvd"
+      },
+      {
+        "name": "ENISA EUVD",
+        "category": "vulnerabilities",
+        "url": "https://euvd.enisa.europa.eu/",
+        "purpose": "EU vulnerability database",
+        "sync": null
+      },
+      {
+        "name": "Vulnerability-Lookup",
+        "category": "vulnerabilities",
+        "url": "https://www.vulnerability-lookup.org/",
+        "purpose": "Correlation of public vulnerability records",
+        "sync": null
+      },
+      {
+        "name": "GitHub Advisory Database",
+        "category": "vulnerabilities",
+        "url": "https://github.com/advisories",
+        "purpose": "Ecosystem and package advisories",
+        "sync": null
+      },
+      {
+        "name": "OSV",
+        "category": "vulnerabilities",
+        "url": "https://osv.dev/",
+        "purpose": "Open-source package versions and vulnerability aliases",
+        "sync": null
+      },
+      {
+        "name": "CISA KEV",
+        "category": "prioritization",
+        "url": "https://www.cisa.gov/known-exploited-vulnerabilities-catalog",
+        "purpose": "Confirmed exploitation and remediation guidance",
+        "sync": "kev"
+      },
+      {
+        "name": "FIRST EPSS",
+        "category": "prioritization",
+        "url": "https://www.first.org/epss/",
+        "purpose": "Estimated exploitation probability over 30 days",
+        "sync": "epss"
+      },
+      {
+        "name": "FIRST CVSS",
+        "category": "prioritization",
+        "url": "https://www.first.org/cvss/",
+        "purpose": "Technical severity scoring standard",
+        "sync": null
+      },
+      {
+        "name": "CERT-FR",
+        "category": "advisories",
+        "url": "https://cert.cyber.gouv.fr/",
+        "purpose": "French national alerts and mitigation guidance",
+        "sync": null
+      },
+      {
+        "name": "Microsoft MSRC",
+        "category": "advisories",
+        "url": "https://msrc.microsoft.com/update-guide/",
+        "purpose": "Microsoft product updates and mitigations",
+        "sync": null
+      },
+      {
+        "name": "FortiGuard",
+        "category": "advisories",
+        "url": "https://www.fortiguard.com/psirt",
+        "purpose": "Fortinet affected versions and fixes",
+        "sync": null
+      },
+      {
+        "name": "Palo Alto Networks",
+        "category": "advisories",
+        "url": "https://security.paloaltonetworks.com/",
+        "purpose": "Palo Alto Networks affected versions and fixes",
+        "sync": null
+      },
+      {
+        "name": "Google Project Zero",
+        "category": "research",
+        "url": "https://projectzero.google/",
+        "purpose": "Research and disclosure timelines",
+        "sync": null
+      },
+      {
+        "name": "Zero Day Initiative",
+        "category": "research",
+        "url": "https://www.zerodayinitiative.com/advisories/published/",
+        "purpose": "Coordinated vulnerability advisories",
+        "sync": null
+      },
+      {
+        "name": "Cisco Talos",
+        "category": "research",
+        "url": "https://blog.talosintelligence.com/",
+        "purpose": "Threat research and mitigation context",
+        "sync": null
+      },
+      {
+        "name": "Synacktiv",
+        "category": "research",
+        "url": "https://www.synacktiv.com/",
+        "purpose": "Security research publications",
+        "sync": null
+      },
+      {
+        "name": "Quarkslab",
+        "category": "research",
+        "url": "https://blog.quarkslab.com/",
+        "purpose": "Security research publications",
+        "sync": null
+      },
+      {
+        "name": "Wiz Research",
+        "category": "research",
+        "url": "https://www.wiz.io/research",
+        "purpose": "Cloud security research",
+        "sync": null
+      },
+      {
+        "name": "GitHub Security Lab",
+        "category": "research",
+        "url": "https://securitylab.github.com/",
+        "purpose": "Open-source security research",
+        "sync": null
+      },
+      {
+        "name": "OWASP",
+        "category": "research",
+        "url": "https://owasp.org/",
+        "purpose": "Application security standards and guidance",
+        "sync": null
+      },
+      {
+        "name": "HackerOne",
+        "category": "disclosure",
+        "url": "https://www.hackerone.com/",
+        "purpose": "Program policies and disclosure channels",
+        "sync": null
+      },
+      {
+        "name": "YesWeHack",
+        "category": "disclosure",
+        "url": "https://www.yeswehack.com/",
+        "purpose": "Program policies and disclosure channels",
+        "sync": null
+      },
+      {
+        "name": "Bugcrowd",
+        "category": "disclosure",
+        "url": "https://www.bugcrowd.com/",
+        "purpose": "Program policies and disclosure channels",
+        "sync": null
+      },
+      {
+        "name": "Intigriti",
+        "category": "disclosure",
+        "url": "https://www.intigriti.com/",
+        "purpose": "Program policies and disclosure channels",
+        "sync": null
+      }
+    ],
+    "stderr": ""
+  },
+  "sources_advisories": {
+    "exit_code": 0,
+    "stdout": [
+      {
+        "name": "CERT-FR",
+        "category": "advisories",
+        "url": "https://cert.cyber.gouv.fr/",
+        "purpose": "French national alerts and mitigation guidance",
+        "sync": null
+      },
+      {
+        "name": "Microsoft MSRC",
+        "category": "advisories",
+        "url": "https://msrc.microsoft.com/update-guide/",
+        "purpose": "Microsoft product updates and mitigations",
+        "sync": null
+      },
+      {
+        "name": "FortiGuard",
+        "category": "advisories",
+        "url": "https://www.fortiguard.com/psirt",
+        "purpose": "Fortinet affected versions and fixes",
+        "sync": null
+      },
+      {
+        "name": "Palo Alto Networks",
+        "category": "advisories",
+        "url": "https://security.paloaltonetworks.com/",
+        "purpose": "Palo Alto Networks affected versions and fixes",
+        "sync": null
+      }
+    ],
+    "stderr": ""
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "synthetic": true,
+  "cve_id": "CVE-2099-0001",
+  "source_titles": {
+    "NVD": "Origine NVD",
+    "CISA_KEV": "Origine KEV"
+  },
+  "result": {
+    "title": "Origine KEV",
+    "cvss": 6.0,
+    "sources": [
+      "CISA_KEV"
+    ]
+  }
+}

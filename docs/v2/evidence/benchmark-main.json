@@ -1,0 +1,39 @@
+{
+  "python": "3.12.14",
+  "sqlite": "3.53.1",
+  "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+  "cpus_visible": 3,
+  "rows": 25000,
+  "queries": [
+    "témoin",
+    "module",
+    "absent",
+    "synthétique",
+    "CVE-2099-0001"
+  ],
+  "warm_read": {
+    "samples": 200,
+    "p50_ms": 2.992,
+    "p95_ms": 3.417
+  },
+  "process_start_plus_help": {
+    "samples": 30,
+    "p50_ms": 119.863,
+    "p95_ms": 147.818
+  },
+  "end_to_end_cli": {
+    "samples": 30,
+    "p50_ms": 151.729,
+    "p95_ms": 163.161
+  },
+  "sqlite_bytes": {
+    "main_bytes": 5992448,
+    "wal_bytes": 0,
+    "shm_bytes": 32768
+  },
+  "peak_rss": {
+    "unit": "KiB",
+    "process": 21496,
+    "max_child": 29092
+  }
+}

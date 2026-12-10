@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "synthetic": true,
+  "anchor_ids": ["anchor-a", "anchor-b", "anchor-c"],
+  "identifiers": {
+    "anchor-a": "CVE-2099-0001",
+    "anchor-b": "OSV-DEMO-0001",
+    "anchor-c": "GHSA-2345-6789-cfgh"
+  },
+  "cases": [
+    {"id": "P01", "operation": "import_and_replay", "observations": [{"source": "nvd-demo", "key": "NVD-1", "field": "cvss", "value": 8.5}, {"source": "editor-demo", "key": "ED-1", "field": "cvss", "value": 6.4}, {"source": "kev-demo", "key": "KEV-1", "field": "known_exploited", "value": true}], "expected": "3 observations attribuées, 2 CVSS concurrents, revue KEV sans écrasement"},
+    {"id": "I01", "operation": "assert_conflicting_equivalences", "claims": [["anchor-a", "equivalent", "anchor-b"], ["anchor-b", "equivalent", "anchor-c"], ["anchor-a", "distinct", "anchor-c"]], "expected": "aucune fusion transitive automatique, preuves et conflit conservés"},
+    {"id": "I02", "operation": "confirm_then_retract", "claims": [["anchor-a", "equivalent", "anchor-b"]], "expected": "redirection à la fusion confirmée, deux ancres après rétractation et décision de séparation, observations intactes"},
+    {"id": "I03", "operation": "shared_advisory", "targets": ["anchor-a", "anchor-c"], "expected": "deux liens de bulletin, aucune équivalence"},
+    {"id": "S01", "operation": "reject_invalid_record", "input": {"source_id": "demo", "external_id": "", "score": "invalid"}, "expected": "diagnostic expurgé en quarantaine, aucune observation dérivée"},
+    {"id": "S02", "operation": "interrupt_snapshot", "chunks_promised": 3, "chunks_delivered": 2, "expected": "dernier snapshot publié intact, aucun retrait déduit"},
+    {"id": "S03", "operation": "reject_redirect", "redirect": "https://unlisted.example.test/feed", "expected": "transport bloqué avant appel à la destination, diagnostic expurgé"},
+    {"id": "S04", "operation": "render_external_text", "input": {"title": "\u001b[0m [b]Texte[/b] <b>HTML</b>", "spreadsheet": "=1+2"}, "expected": "contrôles et balises neutralisés, cellule tableur inerte"},
+    {"id": "M01", "operation": "interrupt_before_publish", "expected": "ancien fichier intact, candidat jamais publié avant intégrité"},
+    {"id": "M02", "operation": "interrupt_after_publish", "expected": "reprise déterministe sur empreinte conforme, rollback via restauration explicite"},
+    {"id": "R01", "operation": "read_with_sockets_denied", "expected": "consultation locale, aucune mutation du schéma ni tentative réseau"}
+  ]
+}
