@@ -1,5 +1,7 @@
 # Registre des sources
 
+La qualification WN-022 du 10 décembre précise les droits par usage, les transports documentés pour EPSS et les conditions du miroir KEV. [Décisions par flux et pièces primaires](wn022-sources.md)
+
 Contrat WN-022, WN-025 et WN-034. Les 25 fiches de la [PR nº 1](https://github.com/murtis78/WikiNess/pull/1) sont entrées dans la référence `6f91abe`. Préserver leur rendu et leur JSON historiques.
 
 ## Descripteur et état dynamique

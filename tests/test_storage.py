@@ -128,3 +128,36 @@ def test_sync_state_upserts(db):
 
 def test_missing_cve_returns_none(db):
     assert get_cve(db, "CVE-9999-00000") is None
+
+
+@pytest.fixture
+def nvd_record_after_kev_replay(db):
+    cve_id = "CVE-2099-0001"
+    upsert_cve(db, CVERecord(cve_id=cve_id, title="Origine NVD", cvss_score=6.0, sources=["NVD"]))
+    kev = CVERecord(cve_id=cve_id, title="Origine KEV", kev=True, sources=["CISA_KEV"])
+    upsert_cve(db, kev)
+    upsert_cve(db, kev)
+    return get_cve(db, cve_id)
+
+
+def test_kev_replay_preserves_score_and_kev_attribution(nvd_record_after_kev_replay):
+    record = nvd_record_after_kev_replay
+    assert record.cvss_score == 6.0
+    assert record.kev is True
+    assert "CISA_KEV" in record.sources
+
+
+class KnownLegacySourceLoss(AssertionError):
+    pass
+
+
+@pytest.mark.xfail(
+    strict=True,
+    raises=KnownLegacySourceLoss,
+    reason="WN-021: WikiNess 0.1 replaces the NVD source after a CISA KEV upsert",
+)
+def test_kev_replay_preserves_the_union_of_known_sources(nvd_record_after_kev_replay):
+    sources = sorted(nvd_record_after_kev_replay.sources)
+    if sources == ["CISA_KEV"]:
+        raise KnownLegacySourceLoss(f"Expected NVD and CISA_KEV after replay, got {sources}")
+    assert sources == ["CISA_KEV", "NVD"]

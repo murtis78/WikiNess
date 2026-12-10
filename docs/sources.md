@@ -42,7 +42,7 @@ before adding it to synchronization.
 - **Provider:** NIST (National Institute of Standards and Technology)
 - **URL:** https://nvd.nist.gov/
 - **API:** https://services.nvd.nist.gov/rest/json/cves/2.0
-- **License:** Public domain (U.S. government work)
+- **Data rights.** Credit NIST and preserve source notices. Specific API conditions and third-party rights require review before distributing a snapshot.
 - **Data:** CVE identifiers, descriptions, CVSS scores, references, publication dates
 - **Rate limits:** 5 requests/30s without API key; 50 requests/30s with `NVD_API_KEY`
 - **WikiNess command:** `wikiness sync nvd`
@@ -52,17 +52,17 @@ before adding it to synchronization.
 - **Provider:** FIRST (Forum of Incident Response and Security Teams)
 - **URL:** https://www.first.org/epss/
 - **API:** https://api.first.org/data/v1/epss
-- **License:** CC BY 4.0
+- **Data rights.** Preserve notices and credit EPSS in publications and products. See the [terms and scope of redistribution](v2/wn022-sources.md).
 - **Data:** Per-CVE probability of exploitation in the next 30 days, percentile rank
 - **WikiNess command:** `wikiness sync epss`
-- **Note:** EPSS sync requires CVEs already present in the local database (run `sync nvd` first)
+- **API scope.** The current command queries every CVE in the local database in batches. Use it only with a small, targeted local selection. FIRST directs bulk users to daily CSV files. [FIRST data access](https://www.first.org/epss/data)
 
 ## CISA KEV — Known Exploited Vulnerabilities Catalog
 
 - **Provider:** CISA (Cybersecurity and Infrastructure Security Agency)
 - **URL:** https://www.cisa.gov/known-exploited-vulnerabilities-catalog
 - **Feed:** https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
-- **License:** Public domain (U.S. government work)
+- **Data rights.** CISA dedicates the KEV database to CC0-1.0. Preserve the provenance of any copy. Linked third-party content and agency marks have separate terms. [CISA license](https://github.com/cisagov/kev-data/blob/develop/LICENSE)
 - **Data:** CVEs confirmed to be actively exploited, required remediation actions, due dates, ransomware campaign association
 - **WikiNess command:** `wikiness sync kev`
 - **Note:** CISA KEV entries that are not yet in the local NVD dataset are inserted as partial records and enriched when NVD is synced

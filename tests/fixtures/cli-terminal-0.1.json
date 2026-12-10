@@ -1,0 +1,37 @@
+{
+  "show": {
+    "exit_code": 0,
+    "stdout": "\nCVE-2099-0001\n  Description:  Module synthétique pour la revue\n  Published:    —\n  Modified:     —\n\n  CVSS Score:   8.5\n  Severity:     HIGH\n  Vector:       —\n\n  EPSS Score:   0.3\n  EPSS Pctile:  —\n\n  Public Exploit: YES (1 PoC)\n  CISA KEV:     YES — known exploited\n  Due Date:     —\n  Ransomware:   —\n  Action:       —\n\n  Priority Score: 14.1\n  Reason:         CVSS 8.5, CISA KEV +3.0, EPSS 0.3000 +0.6, PoC public exploit +2.0 (1)\n\n  References:\n    https://example.test/advisory/1\n",
+    "stderr": ""
+  },
+  "stats": {
+    "exit_code": 0,
+    "stdout": "\nWikiNess Database Stats  (<database>)\n  Total CVEs:     3\n  CISA KEV:       2\n  Critical CVSS:  0\n  High CVSS:      3\n  With EPSS:      3\n\nSync State:\n  nvd         last=2099-02-01T00:00:00Z  records=3\n  epss        never synced\n  kev         never synced\n",
+    "stderr": ""
+  },
+  "sources_advisories": {
+    "exit_code": 0,
+    "stdout": "CERT-FR · advisories · Manual\nFrench national alerts and mitigation guidance\nhttps://cert.cyber.gouv.fr/\n\nMicrosoft MSRC · advisories · Manual\nMicrosoft product updates and mitigations\nhttps://msrc.microsoft.com/update-guide/\n\nFortiGuard · advisories · Manual\nFortinet affected versions and fixes\nhttps://www.fortiguard.com/psirt\n\nPalo Alto Networks · advisories · Manual\nPalo Alto Networks affected versions and fixes\nhttps://security.paloaltonetworks.com/\n\n",
+    "stderr": ""
+  },
+  "search_empty": {
+    "exit_code": 0,
+    "stdout": "No results found.\n",
+    "stderr": ""
+  },
+  "priority_empty": {
+    "exit_code": 0,
+    "stdout": "No CVEs found matching criteria.\n",
+    "stderr": ""
+  },
+  "invalid_format": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "Unknown format 'XML'. Valid formats: markdown, table.\n"
+  },
+  "incompatible_formats": {
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "--json and --format are mutually exclusive.\n"
+  }
+}

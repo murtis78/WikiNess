@@ -1,0 +1,193 @@
+{
+  "revision": "6f91abe0106697357fdca4e73120ab44990020cc",
+  "pytest": {
+    "tests": 117,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 117
+  },
+  "coverage": {
+    "tool_version": "7.18.0",
+    "branches_enabled": true,
+    "package": {
+      "num_statements": 605,
+      "covered_lines": 491,
+      "num_branches": 160,
+      "covered_branches": 105,
+      "line_pct": 81.157,
+      "branch_pct": 65.625
+    },
+    "core": {
+      "num_statements": 317,
+      "covered_lines": 273,
+      "num_branches": 94,
+      "covered_branches": 69,
+      "line_pct": 86.1199,
+      "branch_pct": 73.4043
+    },
+    "core_modules": [
+      "models.py",
+      "search.py",
+      "scoring.py",
+      "storage.py",
+      "ingest/epss.py",
+      "ingest/kev.py",
+      "ingest/nvd.py",
+      "ingest/poc.py"
+    ],
+    "modules": {
+      "__init__.py": {
+        "num_statements": 1,
+        "covered_lines": 1,
+        "num_branches": 0,
+        "covered_branches": 0
+      },
+      "cli.py": {
+        "num_statements": 263,
+        "covered_lines": 193,
+        "num_branches": 66,
+        "covered_branches": 36
+      },
+      "config.py": {
+        "num_statements": 7,
+        "covered_lines": 7,
+        "num_branches": 0,
+        "covered_branches": 0
+      },
+      "ingest/__init__.py": {
+        "num_statements": 0,
+        "covered_lines": 0,
+        "num_branches": 0,
+        "covered_branches": 0
+      },
+      "ingest/epss.py": {
+        "num_statements": 26,
+        "covered_lines": 14,
+        "num_branches": 6,
+        "covered_branches": 3
+      },
+      "ingest/kev.py": {
+        "num_statements": 13,
+        "covered_lines": 9,
+        "num_branches": 0,
+        "covered_branches": 0
+      },
+      "ingest/nvd.py": {
+        "num_statements": 99,
+        "covered_lines": 84,
+        "num_branches": 44,
+        "covered_branches": 29
+      },
+      "ingest/poc.py": {
+        "num_statements": 22,
+        "covered_lines": 17,
+        "num_branches": 4,
+        "covered_branches": 2
+      },
+      "models.py": {
+        "num_statements": 23,
+        "covered_lines": 23,
+        "num_branches": 0,
+        "covered_branches": 0
+      },
+      "scoring.py": {
+        "num_statements": 32,
+        "covered_lines": 32,
+        "num_branches": 10,
+        "covered_branches": 10
+      },
+      "search.py": {
+        "num_statements": 55,
+        "covered_lines": 47,
+        "num_branches": 24,
+        "covered_branches": 19
+      },
+      "sources.py": {
+        "num_statements": 17,
+        "covered_lines": 17,
+        "num_branches": 0,
+        "covered_branches": 0
+      },
+      "storage.py": {
+        "num_statements": 47,
+        "covered_lines": 47,
+        "num_branches": 6,
+        "covered_branches": 6
+      }
+    }
+  },
+  "cli_abi": {
+    "matches_reference_byte_for_byte": true,
+    "sha256": "59a29604f0c723939cca2205c20f0d740fbceab0e996bb70c4211a33b7c26b6f",
+    "scenario_exit_codes": {
+      "search": 0,
+      "show": 0,
+      "markdown": 0,
+      "stats": 0,
+      "priority": 0,
+      "missing": 1,
+      "malformed_fts": 0,
+      "sources": 0,
+      "sources_advisories": 0
+    },
+    "source_count": 25,
+    "advisory_count": 4
+  },
+  "provenance": {
+    "historical_loss_reproduced": true,
+    "matches_reference": true,
+    "synthetic": true,
+    "cve_id": "CVE-2099-0001",
+    "source_titles": {
+      "NVD": "Origine NVD",
+      "CISA_KEV": "Origine KEV"
+    },
+    "result": {
+      "title": "Origine KEV",
+      "cvss": 6.0,
+      "sources": [
+        "CISA_KEV"
+      ]
+    }
+  },
+  "benchmark": {
+    "python": "3.12.14",
+    "sqlite": "3.53.1",
+    "os": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "cpus_visible": 3,
+    "rows": 25000,
+    "queries": [
+      "témoin",
+      "module",
+      "absent",
+      "synthétique",
+      "CVE-2099-0001"
+    ],
+    "warm_read": {
+      "samples": 200,
+      "p50_ms": 3.16,
+      "p95_ms": 5.698
+    },
+    "process_start_plus_help": {
+      "samples": 30,
+      "p50_ms": 146.75,
+      "p95_ms": 183.323
+    },
+    "end_to_end_cli": {
+      "samples": 30,
+      "p50_ms": 180.883,
+      "p95_ms": 218.076
+    },
+    "sqlite_bytes": {
+      "main_bytes": 5992448,
+      "wal_bytes": 0,
+      "shm_bytes": 32768
+    },
+    "peak_rss": {
+      "unit": "KiB",
+      "process": 21468,
+      "max_child": 29020
+    }
+  }
+}

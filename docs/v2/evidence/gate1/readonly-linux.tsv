@@ -1,0 +1,21 @@
+layout	filesystem_mode	command	exit_code	exception_message	db_sha256_changed	db_journal_mode_after	has_optional_columns_after
+initial	writable	search	0	None	True	wal	True
+initial	writable	show	0	None	True	wal	True
+initial	writable	stats	0	None	True	wal	True
+initial	writable	prioritize	0	None	True	wal	True
+initial	writable	sources	0	None	False	delete	False
+initial	readonly	search	1	attempt to write a readonly database	False	delete	False
+initial	readonly	show	1	attempt to write a readonly database	False	delete	False
+initial	readonly	stats	1	attempt to write a readonly database	False	delete	False
+initial	readonly	prioritize	1	attempt to write a readonly database	False	delete	False
+initial	readonly	sources	0	None	False	delete	False
+late	writable	search	0	None	True	wal	True
+late	writable	show	0	None	True	wal	True
+late	writable	stats	0	None	True	wal	True
+late	writable	prioritize	0	None	True	wal	True
+late	writable	sources	0	None	False	delete	True
+late	readonly	search	1	attempt to write a readonly database	False	delete	True
+late	readonly	show	1	attempt to write a readonly database	False	delete	True
+late	readonly	stats	1	attempt to write a readonly database	False	delete	True
+late	readonly	prioritize	1	attempt to write a readonly database	False	delete	True
+late	readonly	sources	0	None	False	delete	True

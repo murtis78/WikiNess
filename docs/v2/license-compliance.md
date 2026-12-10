@@ -1,5 +1,7 @@
 # Matrice de conformité — code, dépendances et données
 
+La qualification WN-022 du 10 décembre précise les droits par usage, les transports documentés pour EPSS et les conditions du miroir KEV. [Décisions par flux et pièces primaires](wn022-sources.md)
+
 **10 décembre 2026 · WN-020 / WN-022 · Référence d’exécution `6f91abe0106697357fdca4e73120ab44990020cc`**
 
 ## Code original de WikiNess

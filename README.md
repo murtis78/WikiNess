@@ -140,11 +140,13 @@ wikiness --json prioritize
 
 ## Data sources
 
-| Source     | Provider | License        |
-|------------|----------|----------------|
-| NVD        | NIST     | Public domain  |
-| EPSS       | FIRST    | CC BY 4.0      |
-| CISA KEV   | CISA     | Public domain  |
+| Source | Provider | Data rights and use |
+|---|---|---|
+| NVD | NIST | Credit NIST and preserve applicable third-party notices. Review the API terms before redistributing snapshots. |
+| EPSS | FIRST | Use the API for targeted lookups. FIRST documents daily files for bulk analysis and requests attribution. Redistribution of the score files requires qualification. |
+| CISA KEV | CISA | CC0-1.0 covers the KEV database. Linked content and agency marks have separate terms. |
+
+The source register records terms, transport restrictions and dated checks for each feed. [Source qualification](docs/v2/wn022-sources.md)
 
 List the 25 curated references with `wikiness sources`, filter with
 `wikiness sources --category advisories`, or export with `wikiness --json sources`.

@@ -1,19 +1,25 @@
 import json
 import socket
+from contextlib import closing
 from pathlib import Path
 
+import httpx
 import pytest
+from typer.testing import CliRunner
 
+from wikiness.cli import app
 from wikiness.ingest.epss import parse_epss_response
 from wikiness.ingest.kev import parse_kev_catalog
 from wikiness.ingest.nvd import parse_nvd_cve
+from wikiness.models import CVERecord
+from wikiness.storage import get_cve, get_sync_state, init_schema, open_db, upsert_cve
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
 
 @pytest.fixture
 def nvd_data():
-    return json.loads((FIXTURES / "nvd_response.json").read_text())
+    return json.loads((FIXTURES / "nvd_response.json").read_text(encoding="utf-8"))
 
 
 @pytest.fixture
@@ -112,6 +118,33 @@ def test_parse_kev_required_action(kev_data):
 def test_parse_kev_source_tag(kev_data):
     r = parse_kev_catalog(kev_data)[0]
     assert "CISA_KEV" in r.sources
+
+
+def test_kev_sync_preserves_existing_score_with_mock_transport(tmp_path, monkeypatch):
+    path = tmp_path / "Import témoin.sqlite"
+    cve_id = "CVE-2099-3005"
+    kev_data = {"vulnerabilities": [{"cveID": cve_id, "dueDate": "2099-04-05"}]}
+    with closing(open_db(path)) as db:
+        init_schema(db)
+        upsert_cve(db, CVERecord(cve_id=cve_id, cvss_score=6.0, sources=["NVD"]))
+
+    def respond(request):
+        assert request.method == "GET"
+        assert str(request.url) == "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json"
+        return httpx.Response(200, json=kev_data)
+
+    client = httpx.Client(transport=httpx.MockTransport(respond), trust_env=False)
+    monkeypatch.setattr("wikiness.ingest.kev.httpx.Client", lambda **kwargs: client)
+    result = CliRunner().invoke(app, ["--db", str(path), "sync", "kev"], catch_exceptions=False)
+    assert result.exit_code == 0
+    assert result.stderr == ""
+
+    with closing(open_db(path)) as db:
+        record = get_cve(db, cve_id)
+        assert record.cvss_score == 6.0
+        assert record.kev is True
+        assert record.kev_due_date == "2099-04-05"
+        assert get_sync_state(db, "kev")["records_synced"] == 1
 
 
 def test_ingest_parsers_do_not_use_network(monkeypatch, nvd_data, epss_data, kev_data):
