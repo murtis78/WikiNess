@@ -1,5 +1,42 @@
 # WikiNess Data Sources
 
+## Curated source catalog
+
+`wikiness sources` lists 25 references for vulnerability monitoring, patch
+prioritization and coordinated disclosure. It requires neither an existing
+database nor a network connection.
+
+| Category | Use |
+|---|---|
+| `vulnerabilities` | Identify CVEs and reconcile vendor or package identifiers. |
+| `prioritization` | Distinguish technical severity, estimated exploitation probability and confirmed exploitation. |
+| `advisories` | Confirm affected versions, fixed versions and mitigations with the vendor or CERT. |
+| `research` | Read disclosure timelines and supporting analysis. |
+| `disclosure` | Find publisher policies and reporting channels. |
+
+```bash
+wikiness sources --category advisories
+wikiness --json sources --category vulnerabilities
+```
+
+In JSON, `sync` names a supported source subcommand for NVD, EPSS or KEV.
+A `null` value indicates a manual reference. The field describes connector
+availability. It does not report whether the local database was updated.
+
+### Triage workflow
+
+1. Establish the affected product, deployed version and exposure from your inventory.
+2. Use NVD to identify the CVE, then review CVSS for severity, EPSS for
+   estimated 30-day exploitation probability, and KEV for confirmed exploitation.
+3. Use vendor or ecosystem advisories to verify the affected and fixed versions.
+   Record the advisory URL and verification date with the remediation decision.
+
+OSV is a candidate for a future package-aware connector. Evaluate package
+identity, version ranges, CVE aliases, provenance and overlapping advisories
+before adding it to synchronization.
+
+## Sync connectors
+
 ## NVD — National Vulnerability Database
 
 - **Provider:** NIST (National Institute of Standards and Technology)

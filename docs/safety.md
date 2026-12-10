@@ -13,7 +13,7 @@ WikiNess will never:
 - Scan systems or networks
 - Attack systems or services
 - Provide automation for offensive operations
-- Index exploit databases (Exploit-DB, PacketStorm, trickest/cve, PoC-in-GitHub)
+- Index exploit repositories or their contents
 
 These constraints are not temporary. They are part of the product definition.
 
@@ -31,13 +31,15 @@ The goal is to help defenders answer: "Which CVEs should I patch or investigate 
 
 ## Data sources policy
 
-WikiNess MVP-001 connects to:
+`wikiness sync all` connects to:
 
 - `https://services.nvd.nist.gov/` — official NIST NVD API
 - `https://api.first.org/` — official FIRST EPSS API
 - `https://www.cisa.gov/` — official CISA KEV feed
 
-No other external connections are made.
+A separate, explicit sync can read community metadata from a public GitHub
+feed. It retains only an availability flag and count per CVE.
+The source catalog is bundled with the application and listing it runs offline.
 
 ## Governance
 
