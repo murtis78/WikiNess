@@ -79,14 +79,29 @@ def verify(output):
             db = Path(temp, "données été 東京", "test.db")
             db.parent.mkdir()
             shutil.copyfile(Path(temp, "demo.db"), db)
-            result = subprocess.run(
-                [str(executable), "--db", str(db), "--json", "stats"],
-                env={**os.environ, "PATH": "", "PYTHONPATH": ""}, cwd=temp,
-                capture_output=True, timeout=60,
-            )
-            assert result.returncode == 0, result.stderr
-            assert json.loads(result.stdout)["total_cves"] == 1
-            assert db.is_file()
+            def run(source, *args):
+                result = subprocess.run(
+                    [str(executable), "--db", str(source), "--json", *map(str, args)],
+                    env={**os.environ, "PATH": "", "PYTHONPATH": ""}, cwd=temp,
+                    capture_output=True, timeout=60,
+                )
+                assert result.returncode == 0, result.stderr
+                return json.loads(result.stdout)
+
+            before = digest(db)
+            assert run(db, "stats")["total_cves"] == 1
+            target = db.with_name("copie V2.db")
+            restored = db.with_name("restaurée.db")
+            migration = run(db, "db", "migrate", "--output", target)
+            assert migration["state"] == "completed"
+            assert run(target, "db", "check")["state"] == "v2"
+            assert run(target, "stats") == run(db, "stats")
+            recovery = run(db, "db", "restore", "--from", migration["backup"],
+                           "--sha256", migration["backup_sha256"], "--output", restored)
+            assert recovery["state"] == "completed"
+            assert run(restored, "stats") == run(db, "stats")
+            assert digest(db) == before
+            print("Frozen CLI migration, check, recovery and original digest verified")
             with closing(sqlite3.connect(db)) as conn:
                 assert conn.execute("SELECT cve_id, title FROM cve").fetchall() == [
                     ("DEMO", "Témoin synthétique 東京")

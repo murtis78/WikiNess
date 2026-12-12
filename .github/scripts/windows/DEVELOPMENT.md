@@ -17,7 +17,7 @@ Copy-Item .\demo.db $demo
 
 Le total attendu est 1. Aucun import ni accès réseau requis. Pour désinstaller,
 retirer le seul dossier de décompression. Conserver séparément les bases de
-travail et sauvegardes. Aucune migration n'est proposée dans ce prototype.
+travail et sauvegardes. Les commandes db sont réservées aux copies de démonstration.
 
 Voir LICENSE et NOTICE pour le code WikiNess, licenses pour les textes fournis
 par Python et les paquets. Le SBOM externe inventorie les distributions de
@@ -68,3 +68,17 @@ script smoke.ps1 de la même révision en VM propre Windows x64 sans Python,
 WSL ou réseau. En compte standard, lancer `./smoke.ps1 -Products products`
 depuis PowerShell 7. Archiver la sortie, l'édition de Windows et la preuve du
 type de compte. Le runner CI prééquipé ne qualifie pas cette étape.
+
+## Essai de restauration WN-023
+
+Sur le fichier de démonstration temporaire créé plus haut, arrêter les écritures avant l’essai. Conserver le répertoire de travail et les fichiers de sauvegarde. Ces commandes produisent uniquement des fichiers neufs sur un volume NTFS prenant en charge les liens physiques.
+
+```powershell
+.\wikiness.exe --db $demo db migrate --dry-run --output "$demo.v2"
+$run = .\wikiness.exe --db $demo db migrate --output "$demo.v2" | ConvertFrom-Json
+.\wikiness.exe --db "$demo.v2" db check
+.\wikiness.exe db restore --from $run.backup --sha256 $run.backup_sha256 --output "$demo.restored"
+.\wikiness.exe --db "$demo.restored" db check
+```
+
+La compatibilité d’écriture 0.1 est désactivée sur les copies V2. Une copie restaurée ne contient pas les changements postérieurs à la sauvegarde. Pour reprendre après interruption, conserver les mêmes chemins et ajouter `--resume` à la commande initiale sans `--dry-run`. En cas de divergence, conserver les fichiers et recommencer vers une autre destination. Le répertoire adjacent `.operation` contient des données de test et un manifeste local.
