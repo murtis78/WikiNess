@@ -87,7 +87,46 @@ def init_schema(conn: sqlite3.Connection) -> None:
     conn.commit()
 
 
+def _validate_sources(sources: object, field: str) -> list[str]:
+    if not isinstance(sources, list) or not all(isinstance(source, str) for source in sources):
+        raise ValueError(f"Expected {field} to be a list of source names")
+    return sources
+
+
 def upsert_cve(conn: sqlite3.Connection, record: CVERecord) -> None:
+    sources = set(_validate_sources(record.sources, "record.sources"))
+    owns_transaction = not conn.in_transaction
+    if owns_transaction:
+        conn.execute("BEGIN IMMEDIATE")
+    else:
+        # A failed statement or COMMIT can leave writes pending in SQLite.
+        conn.execute("SAVEPOINT wikiness_known_sources")
+
+    try:
+        row = conn.execute(
+            "SELECT sources_json FROM cve WHERE cve_id = ?", (record.cve_id,)
+        ).fetchone()
+        if row is not None:
+            sources.update(_validate_sources(json.loads(row[0]), "sources_json"))
+        _write_cve(conn, record, sorted(sources))
+        if owns_transaction:
+            conn.execute("COMMIT")
+        elif getattr(conn, "autocommit", None) is True:
+            # A caller's explicit BEGIN stays open in this mode.
+            conn.execute("RELEASE wikiness_known_sources")
+        else:
+            conn.commit()
+    except BaseException:
+        if conn.in_transaction:
+            if owns_transaction:
+                conn.execute("ROLLBACK")
+            else:
+                conn.execute("ROLLBACK TO wikiness_known_sources")
+                conn.execute("RELEASE wikiness_known_sources")
+        raise
+
+
+def _write_cve(conn: sqlite3.Connection, record: CVERecord, sources: list[str]) -> None:
     now = datetime.now(timezone.utc).isoformat()
     conn.execute(
         """
@@ -118,10 +157,7 @@ def upsert_cve(conn: sqlite3.Connection, record: CVERecord) -> None:
                 WHEN excluded.references_json != '[]' THEN excluded.references_json
                 ELSE references_json
             END,
-            sources_json = CASE
-                WHEN excluded.sources_json != '[]' THEN excluded.sources_json
-                ELSE sources_json
-            END,
+            sources_json = excluded.sources_json,
             public_exploit_available = MAX(excluded.public_exploit_available, public_exploit_available),
             poc_count = MAX(excluded.poc_count, poc_count),
             updated_at = excluded.updated_at
@@ -142,13 +178,12 @@ def upsert_cve(conn: sqlite3.Connection, record: CVERecord) -> None:
             record.kev_known_ransomware_campaign_use,
             record.kev_required_action,
             json.dumps(record.references),
-            json.dumps(record.sources),
+            json.dumps(sources),
             1 if record.public_exploit_available else 0,
             record.poc_count,
             now,
         ),
     )
-    conn.commit()
 
 
 def get_cve(conn: sqlite3.Connection, cve_id: str) -> Optional[CVERecord]:
