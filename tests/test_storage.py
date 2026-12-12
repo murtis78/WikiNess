@@ -151,11 +151,6 @@ class KnownLegacySourceLoss(AssertionError):
     pass
 
 
-@pytest.mark.xfail(
-    strict=True,
-    raises=KnownLegacySourceLoss,
-    reason="WN-021: WikiNess 0.1 replaces the NVD source after a CISA KEV upsert",
-)
 def test_kev_replay_preserves_the_union_of_known_sources(nvd_record_after_kev_replay):
     sources = sorted(nvd_record_after_kev_replay.sources)
     if sources == ["CISA_KEV"]:
