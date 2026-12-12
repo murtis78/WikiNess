@@ -323,3 +323,85 @@ def test_resume_restore_checks_requested_digest_even_if_original_moved(paths):
         m.transfer("restore", src, dest, expected_sha256="0" * 64, resume=True)
     assert manifest.read_bytes() == before
     assert m.transfer("restore", src, dest, expected_sha256=checksum, resume=True)["state"] == "completed"
+
+
+def test_unmanaged_restore_needs_independent_checksum(paths):
+    src, dest = paths
+    with pytest.raises(ValueError, match="independent"):
+        m.transfer("restore", src, dest)
+    assert not dest.exists() and not Path(f"{dest}.operation").exists()
+
+
+def test_manifest_and_operator_digest_must_agree(paths, tmp_path):
+    src, dest = paths
+    m.transfer("backup", src, dest)
+    restored = tmp_path / "restored"
+    with pytest.raises(ValueError, match="conflicts"):
+        m.transfer("restore", dest, restored, expected_sha256="a" * 64)
+    assert not restored.exists()
+
+
+def test_no_space_before_snapshot_and_explicit_recovery(paths, monkeypatch):
+    src, dest = paths
+    with monkeypatch.context() as patch:
+        disk = m.shutil.disk_usage(dest.parent)
+        patch.setattr(m.shutil, "disk_usage", lambda _: disk._replace(free=0))
+        with pytest.raises(OSError, match="Insufficient"):
+            m.transfer("backup", src, dest)
+    assert not dest.exists()
+    with pytest.raises(FileExistsError, match="Operation exists"):
+        m.transfer("backup", src, dest)
+    with pytest.raises(ValueError, match="Manifest"):
+        m.transfer("migrate", src, dest, resume=True)
+    assert m.transfer("backup", src, dest, resume=True)["state"] == "completed"
+
+
+def test_missing_publication_never_silently_recreated(paths):
+    src, dest = paths
+    m.transfer("backup", src, dest)
+    dest.rename(dest.with_suffix(".moved"))
+    with pytest.raises(ValueError, match="missing"):
+        m.transfer("backup", src, dest, resume=True)
+    assert not dest.exists()
+
+
+@pytest.mark.parametrize("role", ["candidate", "backup"])
+def test_resume_rejects_artifact_path_outside_operation(paths, monkeypatch, role):
+    import json
+    src, dest = paths
+    stop = "snapshot_ready" if role == "backup" else "verified"
+    save = m._save
+
+    def interrupt(folder, report, state):
+        save(folder, report, state)
+        if state == stop:
+            raise KeyboardInterrupt
+
+    with monkeypatch.context() as patch:
+        patch.setattr(m, "_save", interrupt)
+        with pytest.raises(KeyboardInterrupt):
+            m.transfer("migrate", src, dest)
+    manifest = Path(f"{dest}.operation") / "manifest.json"
+    report = json.loads(manifest.read_text())
+    outside = src.with_suffix(".sqlite")
+    outside.write_bytes(Path(report[role]).read_bytes())
+    before = outside.read_bytes()
+    report[role] = str(outside)
+    manifest.write_text(json.dumps(report))
+    with pytest.raises(ValueError, match="Unexpected"):
+        m.transfer("migrate", src, dest, resume=True)
+    assert outside.read_bytes() == before and not dest.exists()
+
+
+def test_legacy_invalid_version_and_incomplete_schema(tmp_path):
+    db = tmp_path / "mystery"
+    with closing(sqlite3.connect(db)) as conn:
+        conn.execute("CREATE TABLE unrelated (id INTEGER)")
+        assert passive.status(db) == "unreadable"
+    old = tmp_path / "old"
+    seed(old, 1, "initial")
+    with closing(sqlite3.connect(old)) as conn:
+        conn.execute("PRAGMA user_version=1")
+    assert passive.status(old) == "unreadable"
+    with pytest.raises(ValueError):
+        m.transfer("migrate", old, tmp_path / "output")
