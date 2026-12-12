@@ -193,3 +193,7 @@ Database tables: `cve`, `cve_fts` (FTS5), `sync_state`.
 ---
 
 Under MCPionce governance.
+
+### Development branch — SQLite maintenance
+
+Use synthetic copies only. Reads no longer initialize an absent database. Inspect it with `wikiness --db DEMO.db db status`. Explicit backup, migration, restoration and reindexing write to new files. Review the [storage and recovery guide](docs/v2/migration-strategy.md) and [Windows development instructions](.github/scripts/windows/DEVELOPMENT.md) before testing. This branch is not a release candidate.
