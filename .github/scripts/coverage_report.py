@@ -24,7 +24,7 @@ def main() -> None:
         name.replace("\\", "/").removeprefix("src/wikiness/"): data["summary"]
         for name, data in measurement["files"].items()
     }
-    core_modules = baseline["core_modules"] + ["migration.py", "maintenance.py", "passive.py"]
+    core_modules = baseline["core_modules"] + ["migration.py", "maintenance.py", "passive.py", "ledger.py"]
     core = {
         metric: sum(modules[module][metric] for module in core_modules)
         for metric in ("covered_lines", "num_statements", "covered_branches", "num_branches")
@@ -32,7 +32,7 @@ def main() -> None:
     markdown = "\n".join([
         "## Coverage",
         "",
-        "Core includes the Gate 0 baseline plus migration, maintenance and passive readers.",
+        "Core includes the Gate 0 baseline plus migration, maintenance, passive readers and the observation ledger.",
         "",
         "| Scope | Lines | Branches |",
         "| --- | ---: | ---: |",
