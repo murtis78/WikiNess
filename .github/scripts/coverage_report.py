@@ -24,14 +24,15 @@ def main() -> None:
         name.replace("\\", "/").removeprefix("src/wikiness/"): data["summary"]
         for name, data in measurement["files"].items()
     }
+    core_modules = baseline["core_modules"] + ["migration.py", "maintenance.py", "passive.py"]
     core = {
-        metric: sum(modules[module][metric] for module in baseline["core_modules"])
+        metric: sum(modules[module][metric] for module in core_modules)
         for metric in ("covered_lines", "num_statements", "covered_branches", "num_branches")
     }
     markdown = "\n".join([
         "## Coverage",
         "",
-        "Core modules follow `docs/v2/evidence/coverage.json`.",
+        "Core includes the Gate 0 baseline plus migration, maintenance and passive readers.",
         "",
         "| Scope | Lines | Branches |",
         "| --- | ---: | ---: |",
@@ -44,6 +45,8 @@ def main() -> None:
     if summary := os.environ.get("GITHUB_STEP_SUMMARY"):
         with Path(summary).open("a", encoding="utf-8") as file:
             file.write(markdown)
+    if core["covered_lines"] * 100 < core["num_statements"] * 90:
+        raise SystemExit("Core line coverage is below 90%")
 
 
 if __name__ == "__main__":

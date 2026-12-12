@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+import sqlite3
+from contextlib import contextmanager
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Optional
@@ -9,7 +11,9 @@ import typer
 from rich.console import Console
 from rich.table import Table
 
+from wikiness.db_cli import register
 from wikiness.config import DEFAULT_DB_PATH
+from wikiness.passive import reader
 from wikiness.models import CVERecord
 from wikiness.scoring import PriorityScore, compute_priority
 from wikiness.search import fts_search, prioritized_list
@@ -40,6 +44,7 @@ class _State:
 
 
 _state = _State(db_path=DEFAULT_DB_PATH, json_output=False)
+register(app, lambda: _state.db_path)
 
 
 @app.callback()
@@ -199,6 +204,17 @@ def list_sources(
         console.print(f"{source.url}\n")
 
 
+
+@contextmanager
+def _consult():
+    try:
+        with reader(_state.db_path) as db:
+            yield db
+    except (OSError, sqlite3.Error, ValueError) as exc:
+        typer.echo(f"Cannot read database: {exc}", err=True)
+        raise typer.Exit(1) from exc
+
+
 @app.command()
 def search(
     query: str = typer.Argument(..., help="Search query (keyword or CVE ID)."),
@@ -208,14 +224,12 @@ def search(
     poc_only: bool = typer.Option(False, "--poc-only", help="Only CVEs with public exploit available."),
 ) -> None:
     """Search CVEs in local database (offline after sync)."""
-    conn = open_db(_state.db_path)
-    init_schema(conn)
-
-    try:
-        results = fts_search(conn, query, limit=limit, kev_only=kev_only, min_epss=min_epss, poc_only=poc_only)
-    except Exception as exc:
-        err_console.print(f"[red]Search error:[/red] {exc}")
-        raise typer.Exit(1)
+    with _consult() as conn:
+        try:
+            results = fts_search(conn, query, limit=limit, kev_only=kev_only, min_epss=min_epss, poc_only=poc_only)
+        except Exception as exc:
+            err_console.print(f"[red]Search error:[/red] {exc}")
+            raise typer.Exit(1)
 
     if not results:
         if _state.json_output:
@@ -285,10 +299,8 @@ def show(
     output_format: str = typer.Option("table", "--format", help="Output format: table or markdown."),
 ) -> None:
     """Show full canonical record for a CVE (offline after sync)."""
-    conn = open_db(_state.db_path)
-    init_schema(conn)
-
-    record = get_cve(conn, cve_id.upper())
+    with _consult() as conn:
+        record = get_cve(conn, cve_id.upper())
     if record is None:
         console.print(f"[yellow]CVE {cve_id} not found in local database.[/yellow]")
         raise typer.Exit(1)
@@ -356,10 +368,8 @@ def prioritize(
     poc_only: bool = typer.Option(False, "--poc-only", help="Only CVEs with public exploit available."),
 ) -> None:
     """List CVEs ordered by transparent priority score (offline after sync)."""
-    conn = open_db(_state.db_path)
-    init_schema(conn)
-
-    results = prioritized_list(conn, limit=limit, kev_only=kev_only, min_epss=min_epss, poc_only=poc_only)
+    with _consult() as conn:
+        results = prioritized_list(conn, limit=limit, kev_only=kev_only, min_epss=min_epss, poc_only=poc_only)
 
     if not results:
         console.print("[yellow]No CVEs found matching criteria.[/yellow]")
@@ -399,16 +409,14 @@ def prioritize(
 @app.command()
 def stats() -> None:
     """Show database statistics."""
-    conn = open_db(_state.db_path)
-    init_schema(conn)
+    with _consult() as conn:
+        total = count_cves(conn)
+        kev_count = conn.execute("SELECT COUNT(*) FROM cve WHERE kev = 1").fetchone()[0]
+        critical_count = conn.execute("SELECT COUNT(*) FROM cve WHERE cvss_severity = 'CRITICAL'").fetchone()[0]
+        high_count = conn.execute("SELECT COUNT(*) FROM cve WHERE cvss_severity = 'HIGH'").fetchone()[0]
+        with_epss = conn.execute("SELECT COUNT(*) FROM cve WHERE epss_score IS NOT NULL").fetchone()[0]
 
-    total = count_cves(conn)
-    kev_count = conn.execute("SELECT COUNT(*) FROM cve WHERE kev = 1").fetchone()[0]
-    critical_count = conn.execute("SELECT COUNT(*) FROM cve WHERE cvss_severity = 'CRITICAL'").fetchone()[0]
-    high_count = conn.execute("SELECT COUNT(*) FROM cve WHERE cvss_severity = 'HIGH'").fetchone()[0]
-    with_epss = conn.execute("SELECT COUNT(*) FROM cve WHERE epss_score IS NOT NULL").fetchone()[0]
-
-    sync_sources = {src: get_sync_state(conn, src) for src in ("nvd", "epss", "kev")}
+        sync_sources = {src: get_sync_state(conn, src) for src in ("nvd", "epss", "kev")}
 
     if _state.json_output:
         print(

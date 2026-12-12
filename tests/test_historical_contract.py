@@ -145,8 +145,9 @@ def test_consultation_of_historical_copy_preserves_user_files(tmp_path, profile_
     assert report["stdout"]["title"] == "Composant témoin 1"
     assert report["stdout"]["public_exploit_available"] is (layout == "late")
     assert report["stdout"]["poc_count"] == (1 if layout == "late" else 0)
-    # 0.1 initializes the schema on the working copy even for consultation.
-    assert read_historical_data(copy) == (historical_columns | OPTIONAL_COLUMNS, rows, sync_state)
+    # WN-023 must not upgrade even the disposable working copy.
+    assert read_historical_data(copy) == (historical_columns, rows, sync_state)
+    assert copy.read_bytes() == profile_database.read_bytes()
     assert file_snapshot(profile_database.parent) == user_files
 
 
