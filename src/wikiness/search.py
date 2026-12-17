@@ -46,6 +46,8 @@ def fts_search(
         sql += " AND epss_score >= ?"
         params.append(min_epss)
     if poc_only:
+        if not any(row[1] == "public_exploit_available" for row in conn.execute("PRAGMA table_info(cve)")):
+            return []
         sql += " AND public_exploit_available = 1"
 
     sql += " LIMIT ?"
@@ -75,6 +77,8 @@ def prioritized_list(
         sql += " AND epss_score >= ?"
         params.append(min_epss)
     if poc_only:
+        if not any(row[1] == "public_exploit_available" for row in conn.execute("PRAGMA table_info(cve)")):
+            return []
         sql += " AND public_exploit_available = 1"
 
     rows = conn.execute(sql, params).fetchall()

@@ -69,6 +69,9 @@ def open_db(db_path: Path) -> sqlite3.Connection:
     db_path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(db_path))
     conn.row_factory = sqlite3.Row
+    if conn.execute("PRAGMA user_version").fetchone()[0] != 0:
+        conn.close()
+        raise ValueError("Historical writes require a 0.1 database")
     conn.execute("PRAGMA journal_mode=WAL")
     conn.execute("PRAGMA foreign_keys=ON")
     return conn
@@ -211,8 +214,8 @@ def _row_to_record(row: sqlite3.Row) -> CVERecord:
         kev_required_action=row["kev_required_action"],
         references=json.loads(row["references_json"]),
         sources=json.loads(row["sources_json"]),
-        public_exploit_available=bool(row["public_exploit_available"]),
-        poc_count=row["poc_count"] or 0,
+        public_exploit_available="public_exploit_available" in row.keys() and bool(row["public_exploit_available"]),
+        poc_count=(row["poc_count"] or 0) if "poc_count" in row.keys() else 0,
     )
 
 
@@ -232,7 +235,10 @@ def update_sync_state(conn: sqlite3.Connection, source: str, records_synced: int
 
 
 def get_sync_state(conn: sqlite3.Connection, source: str) -> Optional[dict]:
-    row = conn.execute("SELECT * FROM sync_state WHERE source = ?", (source,)).fetchone()
+    sql = "SELECT * FROM sync_state WHERE source = ?"
+    if conn.execute("PRAGMA user_version").fetchone()[0] == 2:
+        sql = "SELECT * FROM legacy_sync_state WHERE source = ?"
+    row = conn.execute(sql, (source,)).fetchone()
     if row is None:
         return None
     return {

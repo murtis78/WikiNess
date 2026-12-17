@@ -46,3 +46,9 @@ Sélectionner le comparateur par écosystème et schéma de l’observation. npm
 | `Unknown` | Identité, canal ou comparateur non résolu, données insuffisantes ou contradictoires. L’absence de correspondance seule n’établit aucun statut. |
 
 Exiger des vecteurs de limite inclusifs/exclusifs, préversions, epochs, rétroportage et firmwares inconnus avant d’activer un comparateur. Les plages brutes restent consultables. [SemVer](https://semver.org/) · [PEP 440](https://peps.python.org/pep-0440/) · [Debian Policy](https://www.debian.org/doc/debian-policy/ch-controlfields.html#version)
+
+## Diagnostics locaux de développement WN-034
+
+`wikiness --db "base de test.db" --json doctor` contrôle les capacités FTS5 en mémoire, la version SQLite, la lisibilité et le format du fichier. L'indice de permission d'écriture repose sur le système de fichiers, sans essai d'écriture. `sources status` omet le chemin et sépare les compteurs d'essais synthétiques des horodatages historiques NVD, EPSS et KEV. Un état absent ou non daté ne donne aucune preuve de synchronisation. Les dates valides sont exprimées en UTC. Les erreurs locales de récupération ou de lecture donnent le code 6. Une base absente reste absente et le diagnostic aboutit avec le code 0.
+
+`sources list` conserve le résultat de `sources`, y compris avec `--category`. Les deux commandes de catalogue n'ouvrent aucune base. Les contrôles de chemin long et d'encodage s'appliquent aussi à `doctor` et `sources status`. Les statistiques de publication et la fraîcheur des futurs connecteurs nécessitent encore WN-025.

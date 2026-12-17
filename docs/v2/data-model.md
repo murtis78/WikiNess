@@ -70,3 +70,16 @@ Filtrer d’abord par autorité, statut actif, période et contexte. Retenir la 
 | CWE et liens | Union attribuée avec déduplication sur l’identifiant ou l’URL normalisée. |
 
 Les projections contiennent l’identifiant d’observation et `policy_version`. Les valeurs calculées exposent leur liste d’entrées et leur politique. Un choix de valeur sert la présentation et ne réduit jamais l’historique.
+
+## Registre local WN-024 — périmètre du candidat de développement
+
+Le module interne `wikiness.ledger` travaille sur une connexion V2 dédiée et inactive, avec des documents normalisés. Les tests utilisent uniquement des fichiers temporaires. WN-025 et WN-026 conservent la responsabilité des adaptateurs, des droits et des transactions de lot. Les écritures 0.1, la consultation historique et les flux existants n'alimentent pas ce registre.
+
+Le test de référence se lance par `python -m pytest -q tests/test_ledger.py` sur les cas P01 et I01 à I03 de [corpus.json](evidence/corpus.json).
+
+- `Ledger.record` accepte une révision complète datée avec fuseau, des cibles et des faits typés. Fournisseur et émetteur peuvent différer. Une origine HTTPS publique sans paramètres peut être conservée. L'identifiant de révision et le condensat normalisé protègent le rejeu. Une révision antérieure reste consultable dans les tables historiques, sans remplacer la tête courante. Une révision divergente sous la même clé est rejetée. Les portées locales excluent l'émetteur réservé legacy_unknown.
+- Les décisions de rapprochement requièrent un acteur, un motif et une preuve explicite. Les liens documentaires seuls ne suffisent jamais. Les identifiants CVE et GHSA sont insensibles à la casse. Les autres valeurs restent sensibles à la casse. Les appartenances sont reconstruites depuis les décisions encore valides et les conflits explicites. Une décision suspendue doit être réexaminée avant une nouvelle confirmation.
+- Les retraits lient l'acteur, le motif, l'observation et l'événement dans la justification JSON de l'opération. Les identifiants d'origine et toutes les évaluations demeurent. Une transaction unique couvre le document, les observations, les mouvements, les éventuels conflits et la projection. Une erreur au COMMIT entraîne un rollback.
+- La règle de sélection locale conserve l'ordre des émetteurs CVSS dans sa version et préfère la version du score à rang égal. Les autres égalités utilisent des clés de source et de document stables. Un changement implicite de politique est refusé. Cette projection interne ne remplace ni la fiche historique ni son FTS. Les politiques d'autorité propres aux flux restent à qualifier. Les reconstructions globales doivent être mesurées avant emploi à grande échelle.
+
+Le retour arrière consiste à conserver la base de départ et à écarter la copie de test. L'interface interne ne fournit ni service réseau ni procédure de déploiement sur des données utilisateur.
