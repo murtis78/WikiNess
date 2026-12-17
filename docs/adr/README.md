@@ -10,3 +10,5 @@ Les huit ADR ont été relus et retenus au Gate 0 comme décisions de conception
 - [ADR-006 — Packaging Windows autonome](ADR-006-windows-packaging.md)
 - [ADR-007 — Qualification et gouvernance des sources](ADR-007-source-governance.md)
 - [ADR-008 — Comparateurs d’écosystèmes](ADR-008-version-comparison.md)
+
+- [ADR-009 — Dépendances des essais synthétiques, en revue](ADR-009-synthetic-gates.md)

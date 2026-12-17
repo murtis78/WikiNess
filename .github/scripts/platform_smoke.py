@@ -36,6 +36,10 @@ def run_cli(launcher: list[str], db: Path, *args: str) -> subprocess.CompletedPr
 
 
 def check_cli(launcher: list[str], db: Path) -> None:
+    for args in (("doctor",), ("sources", "status")):
+        result = run_cli(launcher, db, "--json", *args)
+        assert result.returncode == 0 and not result.stderr, result.stderr
+        assert json.loads(result.stdout)["state"] == "late"
     found = run_cli(launcher, db, "--json", "search", "témoin")
     assert found.returncode == 0 and not found.stderr, found.stderr
     record, = json.loads(found.stdout)

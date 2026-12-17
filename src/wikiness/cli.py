@@ -12,6 +12,7 @@ from rich.console import Console
 from rich.table import Table
 
 from wikiness.db_cli import register
+from wikiness.diagnostics import diagnose
 from wikiness.config import DEFAULT_DB_PATH
 from wikiness.passive import reader
 from wikiness.models import CVERecord
@@ -187,11 +188,23 @@ def sync_all(
 # ---------------------------------------------------------------------------
 
 
+@app.command()
+def doctor() -> None:
+    """Check local storage, SQLite capabilities and last recorded sync times offline."""
+    diagnose(_state.db_path, verbose=True, machine=_state.json_output)
+
+
 @app.command("sources")
 def list_sources(
+    action: str = typer.Argument("list", help="list or status"),
     category: Optional[SourceCategory] = typer.Option(None, help="Filter by source category."),
 ) -> None:
-    """List the curated intelligence sources without network or database access."""
+    """List the offline catalogue or inspect local status without connecting to providers."""
+    if action == "status" and category is None:
+        diagnose(_state.db_path, verbose=False, machine=_state.json_output)
+        return
+    if action != "list":
+        raise typer.BadParameter("Choose list [--category ...] or status.")
     sources = [source for source in SOURCES if category is None or source.category == category]
     if _state.json_output:
         print(json.dumps([asdict(source) for source in sources], indent=2))

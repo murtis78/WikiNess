@@ -291,3 +291,11 @@ def test_retraction_rationale_is_queryable_across_revision_changes(book):
                             json_extract(rationale,'$.reason') FROM identity_operations
                             WHERE kind='retract'""").fetchone()
     assert row == ("system", ab, "revision")
+
+
+def test_target_iterator_is_consumed_before_write_lock(book):
+    def targets():
+        assert not book.db.in_transaction
+        yield A
+
+    assert book.record("demo", "first", "1", WHEN, targets(), {"title": "first"})["title"]

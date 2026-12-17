@@ -26,3 +26,14 @@ Contrat proposé WN-025 et WN-026. [Registre](source-registry.md) · [Sécurité
 | Source indisponible durablement | Permettre une désactivation explicite. Garder les données avec leur date et leur attribution. |
 
 Rapporter le statut agrégé de `sync all`, les échecs partiels et les sources différées avec des codes documentés. Les journaux structurés locaux exposent durée, lots, enregistrements lus, importés, inchangés, invalides, rétractés, erreurs et ancienneté du dernier succès. Les événements contiennent identifiants de corrélation et codes stables. Aucun jeton ni payload externe n’y figure. [Contrat CLI](cli-contract.md)
+
+## Essai interne WN-025 sur copies fictives
+
+Le module interne `intake.apply_page` n'expose aucune commande ni transport. Fournisseur réservé, identifiants `demo-…`, portée et génération fixes par série, contrat 1, numérotation à partir de 1. Chaque page contient au plus 100 objets texte et sa sérialisation JSON ASCII est limitée à 2 000 000 caractères. Chaque élément exige document, révision, horodatage avec décalage et titre. Les identifiants documentaires relèvent du fournisseur, même entre portées.
+
+- Une page suivante contiguë est validée dans la transaction du registre. La dernière page identique est sans effet. Un curseur invalide, une révision divergente ou une écriture refusée annule le lot. La projection est rafraîchie une seule fois.
+- Une page delta accepte dix rejets au plus. Les cent derniers diagnostics distincts par portée et fournisseur sont conservés sans contenu brut, avec leur empreinte, leur position et leur exécution. Aucun plafond global de toutes les portées n'est démontré.
+- Un instantané d'une page requiert le nombre annoncé de documents distincts et zéro rejet. Aucun retrait déduit. Ce contrôle ne valide pas de manifeste amont ni de reprise d'un instantané multipartite.
+- La simulation de délai refuse les redirections, 401 et 403. Les délais après 429 et incidents transitoires sont bornés par les tentatives et le budget. Aucun appel réseau, aucune conclusion de conformité fournisseur.
+
+WN-025 reste partiel. Les états d'échec durables hors transaction, la rétention globale, les retraits, l'orchestration et les transitions de reprise complètes restent à qualifier. Voir [ADR-009](../adr/ADR-009-synthetic-gates.md).

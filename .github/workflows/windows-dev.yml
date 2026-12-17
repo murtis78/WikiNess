@@ -53,6 +53,25 @@ jobs:
           [IO.Compression.ZipFile]::CreateFromDirectory('products', 'products.zip')
           Get-Content products/SHA256SUMS
           openssl cms -encrypt -binary -aes-256-gcm -outform DER -in products.zip -out products.cms recipient.pem
+      - name: Exercise standalone CLI and validate portable inventory
+        run: |
+          $zip = (Resolve-Path products.zip).Path
+          $digest = (Get-FileHash $zip -Algorithm SHA256).Hash
+          $dest = Join-Path $env:RUNNER_TEMP 'wikiness-qualification'
+          pwsh -NoProfile -File ./tools/windows-qualification/Invoke-Qualification.ps1 -Mode Smoke -Archive $zip -ExpectedSha256 $digest -ReportDirectory $dest
+          $code = $LASTEXITCODE
+          $report = Get-Content "$dest/report.json" -Raw | ConvertFrom-Json
+          if ($code -ne 0 -or $report.exitCode -ne 0 -or $report.commit -cne $env:GITHUB_SHA -or $report.vmEvidence) {
+            throw "Smoke failed at $($report.stage): $($report.error)"
+          }
+          Write-Host "Verified executable $($report.exeSha256) and $($report.filesVerified) files"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        if: always() && hashFiles('products.zip') != ''
+        with:
+          name: smoke-${{ github.sha }}
+          path: ${{ runner.temp }}/wikiness-qualification/report.json
+          if-no-files-found: error
+          retention-days: 7
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: wikiness-dev-${{ github.sha }}

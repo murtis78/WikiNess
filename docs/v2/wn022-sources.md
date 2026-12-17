@@ -61,3 +61,13 @@ Les restrictions précédentes restent en vigueur. Aucune base tierce, archive d
 | CISA | HEAD direct 403. HEAD du miroir JSON 200, MIME text/plain. [Révision officielle](https://github.com/cisagov/kev-data/commit/1f882a9b12d36d6d3d0d29e6b0a02ddba7b501cb) du 12 décembre à 07 h 00 UTC, blob Git annoncé `9ddae622c2df054d26afca1e67846cbeb342b17c`. Licence du dépôt consultée, SHA-256 `8dfcf2d0cba33bede386eb470daf2ac08caf6540fc2516baab10dd546f90938a`. | CC0-1.0 pour la base seule. Une seule source. La date de commit ne démontre ni la fraîcheur du catalogue ni son intégrité. Comparaison du contenu au blob, schéma et version à contrôler avant qualification du miroir. |
 
 Aucun passage L5. Les contrôles de droits manquants empêchent la clôture de WN-022 et les imports concernés. La conservation locale des bases synthétiques peut avancer séparément.
+
+## Recontrôle documentaire du 15 décembre 2026 UTC
+
+| Éditeur | Preuve et portée | Limite de décision |
+|---|---|---|
+| NIST | [Conditions](https://nvd.nist.gov/developers/terms-of-use) et [guide](https://nvd.nist.gov/developers/start-here) en HTTP 200, même coquille HTML sans texte contractuel, SHA-256 7ebd8fb4daa17037aa6c639869d293aab85a987dfa0a2c8fea81b7ef74ffd6d4. Page générale NIST en 403. | BLOQUÉ. Obtenir une copie datée applicable à l'API, crédits, limites, conservation, usages commerciaux et conditions des tiers inclus. |
+| FIRST | [Conditions](https://www.first.org/about/policies/terms) version 1.0.0 de septembre 2023, SHA-256 da09bf5bf361161b161cc0d1c849ea7bb48aa47a7ea2f51e5afa04f7f84e2c26. [Données](https://www.first.org/epss/data) et [FAQ](https://www.first.org/epss/faq) consultées le même jour. API pour petits lots, CSV pour volume. | Copie locale et diffusion limitées aux finalités énumérées dont la prévention, sous réserve de préserver les avis. Crédit FIRST EPSS demandé. Aucune conclusion de licence commerciale générale ou de droit perpétuel sur les archives et contenus tiers. Ne pas embarquer les données. |
+| CISA | [Licence du dépôt officiel](https://github.com/cisagov/kev-data/blob/develop/LICENSE) CC0 1.0, SHA-256 8dfcf2d0cba33bede386eb470daf2ac08caf6540fc2516baab10dd546f90938a. Usage légal incluant copie, réutilisation commerciale et redistribution de cette base. Conserver CISA, la date et la révision pour traçabilité. | Hors contenus liés, marques et logos. Le flux direct reste au dernier constat 403. Aucun changement de transport ni test de synchronisation réelle. |
+
+Les dates HTTP décrivent les réponses observées. Elles n'établissent aucune date d'entrée en vigueur supplémentaire. Les droits du code restent distincts. Aucune source promue L5.
